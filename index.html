@@ -28,12 +28,15 @@ nav{display:flex;gap:24px;color:var(--mute)}
 section{padding:64px 0 20px}
 h2{margin:0 5vw 6px;font-size:clamp(28px,4vw,40px);font-weight:600}
 .sub{margin:0 5vw 24px;color:var(--mute);font-weight:300}
+.filters{display:flex;gap:8px;margin:0 5vw 26px;flex-wrap:wrap}
+.filters button{border:1px solid var(--line);background:none;padding:3px 18px;border-radius:999px}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .wire{border-top:1px solid var(--ink);display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:24px 5vw 14px}
 .item{flex:0 0 min(260px,70vw);scroll-snap-align:start;text-align:center}
 .item h3{margin:8px 0 0;font-size:19px;font-weight:600}
 .item small{color:var(--mute)}
 .price{display:block;color:var(--gold);font-weight:600;margin:2px 0 8px}
-.ph img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block}
+.ph img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;display:block}
 .ths{display:flex;gap:6px;justify-content:center;margin:8px 0}
 .ths button{width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:none}
 .ths img{width:100%;height:100%;object-fit:cover;display:block}
@@ -76,6 +79,11 @@ footer{padding:26px 5vw calc(34px + env(safe-area-inset-bottom,0px));text-align:
 <section id="shop">
 <h2>انواع مدل لباس</h2>
 <p class="sub">جدیدترین مدل‌ها</p>
+<div class="filters" id="filters">
+<button aria-pressed="true" data-c="all">همه</button>
+<button aria-pressed="false" data-c="ماکسی">ماکسی</button>
+<button aria-pressed="false" data-c="بلوز">بلوز</button>
+</div>
 <div class="wire" id="wire"></div>
 </section>
 
@@ -116,14 +124,17 @@ footer{padding:26px 5vw calc(34px + env(safe-area-inset-bottom,0px));text-align:
 
 <script>
 var P=[
-{n:"بلوز یقه‌اسکی چین‌دار",c:"بلوز",p:3500000,img:["E1.jpg"]}
+{n:"ماکسی مشکی آف‌شولدر",c:"ماکسی",p:9800000,img:["F1.jpg","F2.jpg","F3.jpg"]},
+{n:"بلوز یقه‌اسکی چین‌دار",c:"بلوز",p:3500000,img:["E1.jpg"]},
+{n:"تاپ مشکی بند کریستالی",c:"بلوز",p:2400000,img:["G1.jpg","G2.jpg","G3.jpg"]},
+{n:"بلوز یقه‌ریخته سگک‌دار",c:"بلوز",p:3200000,img:["photo1.jpg","photo2.jpg","photo3.jpg"]}
 ];
 var cart=[],user=null,mode=1,$=function(i){return document.getElementById(i)};
 function fa(x){return Number(x).toLocaleString('fa-IR')}
 function phItem(d,i){
 var th=d.img.length>1?'<div class="ths">'+d.img.map(function(x,k){return '<button data-p="'+i+'" data-ph="'+k+'" aria-label="عکس '+fa(k+1)+'"><img src="'+x+'" alt=""></button>'}).join('')+'</div>':'';
 return '<div class="item"><div class="ph"><img src="'+d.img[0]+'" alt="'+d.n+'"></div>'+th+'<h3>'+d.n+'</h3><small>'+d.c+'</small><span class="price">'+fa(d.p)+' تومان</span><button class="add" data-i="'+i+'">افزودن به سبد</button></div>'}
-function show(){$('wire').innerHTML=P.map(phItem).join('')}
+function show(c){$('wire').innerHTML=P.map(function(d,i){return (c==='all'||d.c===c)?phItem(d,i):''}).join('')}
 function draw(){
 $('n').textContent=fa(cart.length);var t=0;
 $('list').innerHTML=cart.length?cart.map(function(i,k){t+=P[i].p;
@@ -133,6 +144,8 @@ $('total').textContent=fa(t)+' تومان';
 function layer(id,on){$(id).classList.toggle('open',on)}
 $('wire').addEventListener('click',function(e){var t=e.target.closest('[data-ph]');if(t){t.closest('.item').querySelector('.ph img').src=P[+t.dataset.p].img[+t.dataset.ph];return}var b=e.target.closest('.add');if(!b)return;cart.push(+b.dataset.i);draw();layer('user',false);layer('cart',true)});
 $('list').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cart.splice(+b.dataset.k,1);draw()});
+$('filters').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});show(b.dataset.c)});
 $('open').onclick=function(){layer('user',false);layer('cart',true)};
 $('acc').onclick=function(){layer('cart',false);layer('user',true)};
 [].forEach.call(document.querySelectorAll('[data-close]'),function(b){b.onclick=function(){layer('cart',false);layer('user',false)}});
@@ -153,7 +166,7 @@ h.addEventListener('pointerdown',function(e){mv(e.clientX,e.clientY)});
 if(!still)(function loop(t){if(Date.now()-last>2500){var r=h.getBoundingClientRect();
 h.style.setProperty('--x',(r.width*(.5+.3*Math.sin(t/1700)))+'px');h.style.setProperty('--y',(r.height*(.42+.1*Math.cos(t/1300)))+'px')}
 requestAnimationFrame(loop)})(0);
-show();draw();
+show('all');draw();
 </script>
 </body>
 </html>
