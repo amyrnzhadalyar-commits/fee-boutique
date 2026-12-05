@@ -18,8 +18,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 header{position:absolute;inset:0 0 auto 0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:calc(16px + env(safe-area-inset-top,0px)) 5vw 0;font-size:14px}
 nav{display:flex;gap:24px;color:var(--mute)}
 @media(max-width:700px){nav{display:none}}
-.btns{display:flex;gap:8px}
-.pill{background:none;border:1px solid var(--line);padding:3px 16px;border-radius:999px;font-size:14px}
+.btns{display:flex;gap:6px}
+.pill{background:none;border:1px solid var(--line);padding:2px 12px;border-radius:999px;font-size:13px}
 .pill:hover{border-color:var(--gold)}
 .hero{position:relative;height:100svh;min-height:540px;display:grid;place-items:center;overflow:hidden;--x:50%;--y:45%}
 .hero img{grid-area:1/1;width:min(76vw,500px);margin-top:-6vh;user-select:none}
@@ -46,7 +46,7 @@ h2{margin:0 5vw 6px;font-size:clamp(28px,4vw,40px);font-weight:600}
 .contact b{display:block;color:var(--gold);font-weight:600}
 .contact a{display:inline-block;margin-top:4px;border-bottom:1px solid var(--gold)}
 footer{padding:26px 5vw calc(34px + env(safe-area-inset-bottom,0px));text-align:center;color:var(--mute);font-size:14px}
-.layer{position:fixed;inset:0 auto 0 0;width:min(380px,100%);background:var(--card);border-right:1px solid var(--gold);padding:calc(20px + env(safe-area-inset-top,0px)) 22px 20px;transform:translateX(-102%);transition:transform .3s;z-index:20;display:flex;flex-direction:column}
+.layer{position:fixed;inset:0 auto 0 0;width:min(400px,100%);background:var(--card);border-right:1px solid var(--gold);padding:calc(20px + env(safe-area-inset-top,0px)) 22px 20px;transform:translateX(-102%);transition:transform .3s;z-index:20;display:flex;flex-direction:column;overflow-y:auto}
 .layer.open{transform:none}
 .layer h2{margin:6px 0 10px;font-size:26px}
 .close{align-self:flex-start;border:0;background:none;color:var(--mute)}
@@ -54,14 +54,18 @@ footer{padding:26px 5vw calc(34px + env(safe-area-inset-bottom,0px));text-align:
 #list li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
 #list li button{border:0;background:none;color:var(--mute)}
 .tot{display:flex;justify-content:space-between;font-weight:600;margin-bottom:12px}
-.go{display:block;text-align:center;background:var(--gold);color:#000;border-radius:999px;padding:6px;font-weight:600}
+.go{display:block;text-align:center;background:var(--gold);color:#000;border-radius:999px;padding:6px;font-weight:600;border:0;width:100%}
+.go:disabled{opacity:.5}
+.box{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px}
+.box b{color:var(--gold)}
 .tabs{display:flex;gap:8px;margin-bottom:14px}
 .tabs button{flex:1;border:1px solid var(--line);background:none;border-radius:999px;padding:3px}
 .tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .fld{display:block;margin-bottom:12px;font-size:14px;color:var(--mute)}
-.fld input{display:block;width:100%;margin-top:2px;background:#000;border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--ink);font:inherit}
+.fld input,.fld textarea{display:block;width:100%;margin-top:2px;background:#000;border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--ink);font:inherit}
 .err{color:#e58a8a;font-size:14px;min-height:24px}
 .ok{color:var(--gold)}
+.big{font-size:22px;letter-spacing:2px;direction:ltr;text-align:center;color:var(--gold);border:1px dashed var(--gold);border-radius:10px;padding:8px;margin:10px 0}
 </style>
 </head>
 <body>
@@ -70,7 +74,7 @@ footer{padding:26px 5vw calc(34px + env(safe-area-inset-bottom,0px));text-align:
 <div class="hero" id="hero">
 <header>
 <nav><a href="#shop">مدل‌ها</a><a href="#contact">آدرس و تماس</a></nav>
-<div class="btns"><button class="pill" id="acc">ورود / ثبت‌نام</button><button class="pill" id="open">سبد خرید <b id="n">۰</b></button></div>
+<div class="btns"><button class="pill" id="acc">ورود</button><button class="pill" id="trk">پیگیری سفارش</button><button class="pill" id="open">سبد <b id="n">۰</b></button></div>
 </header>
 <img class="base" src="logo.png" alt="" aria-hidden="true">
 <img class="lit" src="logo.png" alt="Fée Boutique">
@@ -105,7 +109,39 @@ footer{padding:26px 5vw calc(34px + env(safe-area-inset-bottom,0px));text-align:
 <h2>سبد خرید</h2>
 <ul id="list"></ul>
 <div class="tot"><span>جمع کل</span><span id="total">۰</span></div>
-<a class="go" href="https://t.me/feeboutique" target="_blank" rel="noopener">ثبت سفارش در تلگرام</a>
+<div class="err" id="cmsg"></div>
+<button class="go" id="next">ادامه و پرداخت</button>
+</aside>
+
+<aside class="layer" id="pay" aria-label="پرداخت">
+<button class="close" data-close>بستن</button>
+<h2>پرداخت و ثبت سفارش</h2>
+<div id="pf">
+<div class="box">مبلغ قابل پرداخت: <b id="ptotal"></b><br>
+۱. مبلغ را به این کارت واریز کنید:<br>
+<b id="pcard" dir="ltr" style="letter-spacing:1px"></b> <button class="pill" id="cc">کپی</button><br>
+<span id="pown"></span><br>
+۲. اطلاعات را پر کنید و عکس رسید را بفرستید.</div>
+<label class="fld">نام و نام خانوادگی<input id="o-n" autocomplete="name"></label>
+<label class="fld">شماره موبایل<input id="o-p" inputmode="tel" dir="ltr" autocomplete="tel"></label>
+<label class="fld">آدرس کامل و کد پستی<textarea id="o-a" rows="3"></textarea></label>
+<label class="fld">عکس رسید پرداخت<input id="o-r" type="file" accept="image/*"></label>
+<div class="err" id="oerr"></div>
+<button class="go" id="osub">ثبت سفارش</button>
+</div>
+<div id="pdone" hidden>
+<p class="ok">سفارش شما ثبت شد. بعد از بررسی رسید، وضعیت و کد رهگیری پستی را در «پیگیری سفارش» می‌بینید.</p>
+<div>کد پیگیری شما (ذخیره کنید):</div>
+<div class="big" id="ocode"></div>
+</div>
+</aside>
+
+<aside class="layer" id="track" aria-label="پیگیری سفارش">
+<button class="close" data-close>بستن</button>
+<h2>پیگیری سفارش</h2>
+<label class="fld">کد پیگیری<input id="t-c" dir="ltr" autocomplete="off"></label>
+<button class="go" id="tgo">نمایش وضعیت</button>
+<div id="t-r" style="margin-top:14px"></div>
 </aside>
 
 <aside class="layer" id="user" aria-label="حساب کاربری">
@@ -117,11 +153,14 @@ footer{padding:26px 5vw calc(34px + env(safe-area-inset-bottom,0px));text-align:
 <label class="fld">شماره موبایل<input id="in-p" inputmode="tel" dir="ltr" autocomplete="tel"></label>
 <label class="fld">رمز عبور<input id="in-w" type="password" autocomplete="current-password"></label>
 <div class="err" id="err"></div>
-<button class="go" id="sub" style="width:100%;border:0">ورود</button>
+<button class="go" id="sub">ورود</button>
 </div>
 <div id="uin" hidden><p class="ok" id="hi"></p><button class="pill" id="out">خروج از حساب</button></div>
 </aside>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
 <script>
 var P=[
 {n:"ماکسی مشکی آف‌شولدر",c:"ماکسی",p:9800000,img:["F1.jpg","F2.jpg","F3.jpg"]},
@@ -129,26 +168,79 @@ var P=[
 {n:"تاپ مشکی بند کریستالی",c:"بلوز",p:2400000,img:["G1.jpg","G2.jpg","G3.jpg"]},
 {n:"بلوز یقه‌ریخته سگک‌دار",c:"بلوز",p:3200000,img:["photo1.jpg","photo2.jpg","photo3.jpg"]}
 ];
+var ST={new:"در انتظار بررسی رسید",confirmed:"پرداخت تایید شد، در حال آماده‌سازی",shipped:"ارسال شد",rejected:"رسید نامعتبر است، با ما تماس بگیرید"};
 var cart=[],user=null,mode=1,$=function(i){return document.getElementById(i)};
+var db=null;
+try{if(window.FEE&&window.firebase&&FEE.firebase.apiKey.indexOf('PASTE')<0){firebase.initializeApp(FEE.firebase);db=firebase.firestore()}}catch(e){}
 function fa(x){return Number(x).toLocaleString('fa-IR')}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function phItem(d,i){
 var th=d.img.length>1?'<div class="ths">'+d.img.map(function(x,k){return '<button data-p="'+i+'" data-ph="'+k+'" aria-label="عکس '+fa(k+1)+'"><img src="'+x+'" alt=""></button>'}).join('')+'</div>':'';
 return '<div class="item"><div class="ph"><img src="'+d.img[0]+'" alt="'+d.n+'"></div>'+th+'<h3>'+d.n+'</h3><small>'+d.c+'</small><span class="price">'+fa(d.p)+' تومان</span><button class="add" data-i="'+i+'">افزودن به سبد</button></div>'}
 function show(c){$('wire').innerHTML=P.map(function(d,i){return (c==='all'||d.c===c)?phItem(d,i):''}).join('')}
+function total(){var t=0;cart.forEach(function(i){t+=P[i].p});return t}
 function draw(){
-$('n').textContent=fa(cart.length);var t=0;
-$('list').innerHTML=cart.length?cart.map(function(i,k){t+=P[i].p;
-return '<li><span>'+P[i].n+' · '+fa(P[i].p)+'</span><button data-k="'+k+'">حذف</button></li>'}).join(''):'<li>سبد خرید خالی است. از مدل‌ها یک لباس انتخاب کنید.</li>';
-$('total').textContent=fa(t)+' تومان';
+$('n').textContent=fa(cart.length);
+$('list').innerHTML=cart.length?cart.map(function(i,k){return '<li><span>'+P[i].n+' · '+fa(P[i].p)+'</span><button data-k="'+k+'">حذف</button></li>'}).join(''):'<li>سبد خرید خالی است. از مدل‌ها یک لباس انتخاب کنید.</li>';
+$('total').textContent=fa(total())+' تومان';$('cmsg').textContent='';
 }
 function layer(id,on){$(id).classList.toggle('open',on)}
-$('wire').addEventListener('click',function(e){var t=e.target.closest('[data-ph]');if(t){t.closest('.item').querySelector('.ph img').src=P[+t.dataset.p].img[+t.dataset.ph];return}var b=e.target.closest('.add');if(!b)return;cart.push(+b.dataset.i);draw();layer('user',false);layer('cart',true)});
+function closeAll(){['cart','pay','track','user'].forEach(function(i){layer(i,false)})}
+function openL(id){closeAll();layer(id,true)}
+[].forEach.call(document.querySelectorAll('[data-close]'),function(b){b.onclick=closeAll});
+$('open').onclick=function(){openL('cart')};
+$('acc').onclick=function(){openL('user')};
+$('trk').onclick=function(){
+try{var l=JSON.parse(localStorage.getItem('feeOrders')||'[]');if(l.length&&!$('t-c').value)$('t-c').value=l[l.length-1]}catch(e){}
+openL('track')};
+$('wire').addEventListener('click',function(e){var t=e.target.closest('[data-ph]');if(t){t.closest('.item').querySelector('.ph img').src=P[+t.dataset.p].img[+t.dataset.ph];return}var b=e.target.closest('.add');if(!b)return;cart.push(+b.dataset.i);draw();openL('cart')});
 $('list').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cart.splice(+b.dataset.k,1);draw()});
 $('filters').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
 [].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});show(b.dataset.c)});
-$('open').onclick=function(){layer('user',false);layer('cart',true)};
-$('acc').onclick=function(){layer('cart',false);layer('user',true)};
-[].forEach.call(document.querySelectorAll('[data-close]'),function(b){b.onclick=function(){layer('cart',false);layer('user',false)}});
+
+$('next').onclick=function(){
+if(!cart.length){$('cmsg').textContent='سبد خرید خالی است.';return}
+$('ptotal').textContent=fa(total())+' تومان';
+$('pcard').textContent=FEE.card;$('pown').textContent=FEE.owner+' · '+FEE.bank;
+$('pf').hidden=false;$('pdone').hidden=true;$('oerr').textContent='';
+openL('pay')};
+$('cc').onclick=function(){var s=FEE.card.replace(/\D/g,'');
+if(navigator.clipboard)navigator.clipboard.writeText(s).then(function(){$('cc').textContent='کپی شد'},function(){});};
+function shrink(file,q,m){return new Promise(function(ok,no){var r=new FileReader();r.onerror=no;r.onload=function(){var im=new Image();im.onerror=no;im.onload=function(){
+var mx=m||1000,s=Math.min(1,mx/Math.max(im.width,im.height)),c=document.createElement('canvas');
+c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',q||.6))};im.src=r.result};r.readAsDataURL(file)})}
+function code(){var a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='',u=crypto.getRandomValues(new Uint8Array(10));for(var i=0;i<10;i++)s+=a[u[i]%a.length];return s}
+$('osub').onclick=async function(){
+var n=$('o-n').value.trim(),p=$('o-p').value.trim().replace(/\s/g,''),a=$('o-a').value.trim(),f=$('o-r').files[0],e=$('oerr'),b=$('osub');
+if(!n){e.textContent='نام را وارد کنید.';return}
+if(!/^(\+98|0)?9\d{9}$/.test(p)){e.textContent='شماره موبایل معتبر نیست. مثال: 09121234567';return}
+if(a.length<10){e.textContent='آدرس کامل را وارد کنید.';return}
+if(!f){e.textContent='عکس رسید پرداخت را انتخاب کنید.';return}
+if(!db){e.textContent='اتصال به سرور برقرار نیست. بعداً دوباره تلاش کنید.';return}
+b.disabled=true;e.textContent='در حال ثبت سفارش...';
+try{
+var img=await shrink(f);if(img.length>850000)img=await shrink(f,.4,800);
+var items=cart.map(function(i){return {n:P[i].n,p:P[i].p}}),id=code();
+await db.collection('orders').doc(id).set({name:n,phone:p,address:a,items:items,total:total(),status:'new',tracking:'',receipt:img,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+try{var l=JSON.parse(localStorage.getItem('feeOrders')||'[]');l.push(id);localStorage.setItem('feeOrders',JSON.stringify(l))}catch(x){}
+cart=[];draw();$('ocode').textContent=id;$('pf').hidden=true;$('pdone').hidden=false;e.textContent='';
+}catch(x){e.textContent='ثبت سفارش انجام نشد. اینترنت (یا فیلترشکن) را بررسی کنید و دوباره بزنید.'}
+b.disabled=false};
+
+$('tgo').onclick=async function(){
+var c=$('t-c').value.trim().toUpperCase(),r=$('t-r');
+if(!c){r.textContent='کد پیگیری را وارد کنید.';return}
+if(!db){r.textContent='اتصال به سرور برقرار نیست.';return}
+r.textContent='در حال جستجو...';
+try{var d=await db.collection('orders').doc(c).get();
+if(!d.exists){r.textContent='سفارشی با این کد پیدا نشد.';return}
+var o=d.data();
+r.innerHTML='<div class="box"><b>'+esc(ST[o.status]||o.status)+'</b></div>'+
+o.items.map(function(x){return '<div>• '+esc(x.n)+'</div>'}).join('')+
+'<div style="margin-top:8px">جمع: '+fa(o.total)+' تومان</div>'+
+(o.tracking?'<div class="box" style="margin-top:12px">کد رهگیری پستی:<br><b dir="ltr">'+esc(o.tracking)+'</b></div>':'');
+}catch(x){r.textContent='دریافت وضعیت ممکن نشد. دوباره تلاش کنید.'}};
+
 function setMode(m){mode=m;$('t1').setAttribute('aria-pressed',m===1);$('t2').setAttribute('aria-pressed',m===2);$('nm').hidden=m===1;$('sub').textContent=m===1?'ورود':'ساخت حساب';$('err').textContent=''}
 $('t1').onclick=function(){setMode(1)};$('t2').onclick=function(){setMode(2)};
 $('sub').onclick=function(){
@@ -158,7 +250,8 @@ if(!/^(\+98|0)?9\d{9}$/.test(p.replace(/\s/g,''))){$('err').textContent='شما�
 if(w.length<6){$('err').textContent='رمز عبور حداقل ۶ کاراکتر باشد.';return}
 user={name:n||'مشتری عزیز'};$('uform').hidden=true;$('uin').hidden=false;$('uh').textContent='خوش آمدید';
 $('hi').textContent=user.name+'، وارد حساب خود شدید.';$('acc').textContent=user.name};
-$('out').onclick=function(){user=null;$('uform').hidden=false;$('uin').hidden=true;$('uh').textContent='حساب کاربری';$('acc').textContent='ورود / ثبت‌نام';setMode(1)};
+$('out').onclick=function(){user=null;$('uform').hidden=false;$('uin').hidden=true;$('uh').textContent='حساب کاربری';$('acc').textContent='ورود';setMode(1)};
+
 var h=$('hero'),last=0,still=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
 function mv(x,y){var r=h.getBoundingClientRect();h.style.setProperty('--x',(x-r.left)+'px');h.style.setProperty('--y',(y-r.top)+'px');last=Date.now()}
 h.addEventListener('pointermove',function(e){mv(e.clientX,e.clientY)});
