@@ -36,7 +36,9 @@ h2{margin:0 5vw 6px;font-size:clamp(28px,4vw,40px);font-weight:600}
 .item h3{margin:8px 0 0;font-size:19px;font-weight:600}
 .item small{color:var(--mute)}
 .price{display:block;color:var(--gold);font-weight:600;margin:2px 0 8px}
-.ph img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;display:block}
+.ph img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;display:block;background:var(--card)}
+.jw .ph img{aspect-ratio:1/1}
+.empty{color:var(--mute);padding:20px 0}
 .ths{display:flex;gap:6px;justify-content:center;margin:8px 0}
 .ths button{width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:none}
 .ths img{width:100%;height:100%;object-fit:cover;display:block}
@@ -73,7 +75,7 @@ footer{padding:26px 5vw calc(34px + env(safe-area-inset-bottom,0px));text-align:
 <main>
 <div class="hero" id="hero">
 <header>
-<nav><a href="#shop">مدل‌ها</a><a href="#contact">آدرس و تماس</a></nav>
+<nav><a href="#shop">لباس</a><a href="#jewelry">بدلیجات</a><a href="#contact">آدرس و تماس</a></nav>
 <div class="btns"><button class="pill" id="acc">ورود</button><button class="pill" id="trk">پیگیری سفارش</button><button class="pill" id="open">سبد <b id="n">۰</b></button></div>
 </header>
 <img class="base" src="logo.png" alt="" aria-hidden="true">
@@ -92,6 +94,20 @@ footer{padding:26px 5vw calc(34px + env(safe-area-inset-bottom,0px));text-align:
 <button aria-pressed="false" data-c="کت">کت</button>
 </div>
 <div class="wire" id="wire"></div>
+</section>
+
+<section id="jewelry">
+<h2>انواع مدل بدلیجات</h2>
+<p class="sub">گردنبند، گوشواره و ست‌های مجلسی</p>
+<div class="filters" id="jfilters">
+<button aria-pressed="true" data-c="all">همه</button>
+<button aria-pressed="false" data-c="گردنبند">گردنبند</button>
+<button aria-pressed="false" data-c="گوشواره">گوشواره</button>
+<button aria-pressed="false" data-c="دستبند">دستبند</button>
+<button aria-pressed="false" data-c="انگشتر">انگشتر</button>
+<button aria-pressed="false" data-c="ست">ست</button>
+</div>
+<div class="wire jw" id="jwire"></div>
 </section>
 
 <section id="contact">
@@ -194,7 +210,17 @@ var P=[
 {n:"لباس کوتاه مشکی یقه‌اسکی با دامن حریر",c:"کوتاه",p:6850000,img:["no1.jpg","no2.jpg","no3.jpg","no4.jpg"]},
 {n:"کت مشکی دکمه طلایی",c:"کت",p:7850000,img:["cf1.jpg"]},
 {n:"لباس کوتاه مشکی یقه‌اسکی پشت‌باز با دامن کلوش",c:"کوتاه",p:6850000,img:["cf2.jpg","c3.jpg","cf4.jpg"]},
-{n:"لباس کوتاه مشکی هالتر پشت‌باز",c:"کوتاه",p:6850000,img:["xp1.jpg","xp2.jpg","xp3.jpg"]}
+{n:"لباس کوتاه مشکی هالتر پشت‌باز",c:"کوتاه",p:6850000,img:["xp1.jpg","xp2.jpg","xp3.jpg"]},
+
+/* ===== بدلیجات: نام، قیمت و عکس‌ها را با محصولات واقعی خودتان عوض کنید ===== */
+{j:1,n:"گردنبند مروارید کلاسیک",c:"گردنبند",p:1450000,img:["jw1.jpg"]},
+{j:1,n:"گردنبند آبشاری کریستالی",c:"گردنبند",p:2250000,img:["jw2.jpg"]},
+{j:1,n:"گوشواره آویز طلایی",c:"گوشواره",p:850000,img:["jw3.jpg"]},
+{j:1,n:"گوشواره نگین‌دار مجلسی",c:"گوشواره",p:1150000,img:["jw4.jpg"]},
+{j:1,n:"دستبند زنجیری طلایی",c:"دستبند",p:950000,img:["jw5.jpg"]},
+{j:1,n:"دستبند کریستال",c:"دستبند",p:1350000,img:["jw6.jpg"]},
+{j:1,n:"انگشتر نگین درشت",c:"انگشتر",p:750000,img:["jw7.jpg"]},
+{j:1,n:"ست کامل مروارید",c:"ست",p:3850000,img:["jw8.jpg"]}
 ];
 var ST={new:"در انتظار بررسی رسید",confirmed:"پرداخت تایید شد، در حال آماده‌سازی",shipped:"ارسال شد",rejected:"رسید نامعتبر است، با ما تماس بگیرید"};
 var cart=[],user=null,mode=1,$=function(i){return document.getElementById(i)};
@@ -205,11 +231,15 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&am
 function phItem(d,i){
 var th=d.img.length>1?'<div class="ths">'+d.img.map(function(x,k){return '<button data-p="'+i+'" data-ph="'+k+'" aria-label="عکس '+fa(k+1)+'"><img src="'+x+'" alt=""></button>'}).join('')+'</div>':'';
 return '<div class="item"><div class="ph"><img src="'+d.img[0]+'" alt="'+d.n+'"></div>'+th+'<h3>'+d.n+'</h3><small>'+d.c+'</small><span class="price">'+fa(d.p)+' تومان</span><button class="add" data-i="'+i+'">افزودن به سبد</button></div>'}
-function show(c){$('wire').innerHTML=P.map(function(d,i){return (c==='all'||d.c===c)?phItem(d,i):''}).join('')}
+function render(box,isJ,c){
+var h=P.map(function(d,i){return (!!d.j===isJ&&(c==='all'||d.c===c))?phItem(d,i):''}).join('');
+$(box).innerHTML=h||'<div class="empty">به‌زودی...</div>'}
+function show(c){render('wire',false,c)}
+function showJ(c){render('jwire',true,c)}
 function total(){var t=0;cart.forEach(function(i){t+=P[i].p});return t}
 function draw(){
 $('n').textContent=fa(cart.length);
-$('list').innerHTML=cart.length?cart.map(function(i,k){return '<li><span>'+P[i].n+' · '+fa(P[i].p)+'</span><button data-k="'+k+'">حذف</button></li>'}).join(''):'<li>سبد خرید خالی است. از مدل‌ها یک لباس انتخاب کنید.</li>';
+$('list').innerHTML=cart.length?cart.map(function(i,k){return '<li><span>'+P[i].n+' · '+fa(P[i].p)+'</span><button data-k="'+k+'">حذف</button></li>'}).join(''):'<li>سبد خرید خالی است. از محصولات یک مورد انتخاب کنید.</li>';
 $('total').textContent=fa(total())+' تومان';$('cmsg').textContent='';
 }
 function layer(id,on){$(id).classList.toggle('open',on)}
@@ -221,10 +251,14 @@ $('acc').onclick=function(){openL('user')};
 $('trk').onclick=function(){
 try{var l=JSON.parse(localStorage.getItem('feeOrders')||'[]');if(l.length&&!$('t-c').value)$('t-c').value=l[l.length-1]}catch(e){}
 openL('track')};
-$('wire').addEventListener('click',function(e){var t=e.target.closest('[data-ph]');if(t){t.closest('.item').querySelector('.ph img').src=P[+t.dataset.p].img[+t.dataset.ph];return}var b=e.target.closest('.add');if(!b)return;cart.push(+b.dataset.i);draw();openL('cart')});
+function onWire(e){var t=e.target.closest('[data-ph]');if(t){t.closest('.item').querySelector('.ph img').src=P[+t.dataset.p].img[+t.dataset.ph];return}var b=e.target.closest('.add');if(!b)return;cart.push(+b.dataset.i);draw();openL('cart')}
+$('wire').addEventListener('click',onWire);
+$('jwire').addEventListener('click',onWire);
 $('list').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cart.splice(+b.dataset.k,1);draw()});
-$('filters').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});show(b.dataset.c)});
+function bindFilter(id,fn){$(id).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});fn(b.dataset.c)})}
+bindFilter('filters',show);
+bindFilter('jfilters',showJ);
 
 $('next').onclick=function(){
 if(!cart.length){$('cmsg').textContent='سبد خرید خالی است.';return}
@@ -287,7 +321,7 @@ h.addEventListener('pointerdown',function(e){mv(e.clientX,e.clientY)});
 if(!still)(function loop(t){if(Date.now()-last>2500){var r=h.getBoundingClientRect();
 h.style.setProperty('--x',(r.width*(.5+.3*Math.sin(t/1700)))+'px');h.style.setProperty('--y',(r.height*(.42+.1*Math.cos(t/1300)))+'px')}
 requestAnimationFrame(loop)})(0);
-show('all');draw();
+show('all');showJ('all');draw();
 </script>
 </body>
 </html>
