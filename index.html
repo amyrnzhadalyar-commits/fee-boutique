@@ -87,22 +87,16 @@ footer{padding:26px 5vw calc(34px + env(safe-area-inset-bottom,0px));text-align:
 <p class="sub">جدیدترین مدل‌ها</p>
 <div class="filters" id="filters">
 <button aria-pressed="true" data-c="all">همه</button>
-<button aria-pressed="false" data-c="کوتاه">کوتاه</button>
-<button aria-pressed="false" data-c="ماکسی">ماکسی</button>
-<button aria-pressed="false" data-c="تاپ">تاپ</button>
-<button aria-pressed="false" data-c="بلوز">بلوز</button>
-<button aria-pressed="false" data-c="کت">کت</button>
 </div>
 <div class="wire" id="wire"></div>
 </section>
 
 <section id="jewelry">
 <h2>انواع مدل بدلیجات</h2>
-<p class="sub">گوشواره، دستبند و ست مجلسی</p>
+<p class="sub">گوشواره‌های مجلسی</p>
 <div class="filters" id="jfilters">
 <button aria-pressed="true" data-c="all">همه</button>
 <button aria-pressed="false" data-c="گوشواره">گوشواره</button>
-<button aria-pressed="false" data-c="دستبند">دستبند</button>
 </div>
 <div class="wire jw" id="jwire"></div>
 </section>
@@ -178,57 +172,8 @@ footer{padding:26px 5vw calc(34px + env(safe-area-inset-bottom,0px));text-align:
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
 <script>
+// فقط ۱۰ محصولی که عکس آن‌ها را دارید در این لیست قرار گرفته‌اند
 var P=[
-{n:"Misstix Blouse",c:"بلوز",p:5850000,img:["RR1.jpg","RR2.jpg","RR3.jpg"]},
-{n:"لباس کوتاه مشکی دراپه با دنباله",c:"کوتاه",p:8850000,img:["VV1.jpg","VV2.jpg","VV3.jpg"]},
-{n:"تاپ سبز یک‌شانه با پلاک طلایی",c:"تاپ",p:4850000,img:["ZX1.jpg","ZX2.jpg","ZX3.jpg","ZX4.jpg"]},
-{n:"ماکسی سفید آف‌شولدر با پاپیون آستین",c:"ماکسی",p:5850000,img:["BB1.jpg","BB2.jpg"]},
-{n:"لباس کوتاه مشکی دکلته چین‌دار",c:"کوتاه",p:5850000,img:["NM1.jpg","NM2.jpg"]},
-{n:"لباس کوتاه سفید آستین پفی قالب‌دار",c:"کوتاه",p:5850000,img:["GG1.jpg"]},
-{n:"لباس کوتاه قرمز یقه‌باز با دنباله",c:"کوتاه",p:9850000,img:["UO1.jpg","UO2.jpg","UO3.jpg"]},
-{n:"لباس کوتاه مشکی آف‌شولدر چین‌دار",c:"کوتاه",p:5200000,img:["O1.jpg","O2.jpg","O3.jpg"]},
-{n:"بلوز ساتن آبی آستین پفی",c:"بلوز",p:3800000,img:["W1.jpg","W2.jpg","W3.jpg"]},
-{n:"ماکسی خاکستری سگک صدفی",c:"ماکسی",p:12850000,img:["S1.jpg","S2.jpg","S3.jpg"]},
-{n:"لباس کوتاه مشکی بافت کات‌اوت",c:"کوتاه",p:2850000,img:["H1.jpg","H2.jpg","H3.jpg"]},
-{n:"ماکسی مشکی آف‌شولدر",c:"ماکسی",p:5580000,img:["F1.jpg","F2.jpg","F3.jpg"]},
-{n:"بلوز یقه‌اسکی چین‌دار",c:"بلوز",p:2850000,img:["E1.jpg"]},
-{n:"تاپ مشکی بند کریستالی",c:"تاپ",p:2850000,img:["G1.jpg","G2.jpg","G3.jpg"]},
-{n:"بلوز یقه‌ریخته سگک‌دار",c:"بلوز",p:5850000,img:["photo1.jpg","photo2.jpg","photo3.jpg"]},
-{n:"لباس کوتاه مشکی آستین‌بلند دراپه با دنباله",c:"کوتاه",p:5850000,img:["new1.jpg","new2.jpg","new3.jpg"]},
-{n:"ماکسی قهوه‌ای چین‌دار با شال آسیمتریک",c:"ماکسی",p:8850000,img:["brown1.jpg","brown2.jpg","brown3.jpg","brown4.jpg"]},
-{n:"لباس کوتاه سفید خال‌خالی آف‌شولدر",c:"کوتاه",p:5850000,img:["bot1.jpg","bot2.jpg","bot3.jpg"]},
-{n:"کت مشکی با سرشانه کریستالی",c:"کت",p:7850000,img:["jacket1.jpg","jacket2.jpg","jacket3.jpg","jacket4.jpg"]},
-{n:"کت مشکی طرح پلنگ",c:"کت",p:7850000,img:["jt1.jpg","jt2.jpg","jt3.jpg","jt4.jpg"]},
-{n:"ماکسی مشکی آف‌شولدر با دامن حریر",c:"ماکسی",p:9850000,img:["mb1.jpg","mb2.jpg","mb3.jpg","mb4.jpg"]},
-{n:"تاپ مشکی آستین‌بلند دراپه",c:"تاپ",p:4850000,img:["top1.jpg","top2.jpg","top3.jpg"]},
-{n:"بلوز مشکی حریر آستین پفی",c:"بلوز",p:3850000,img:["bl1.jpg","bl2.jpg","bl3.jpg"]},
-{n:"ماکسی مشکی ساتن بدون بند",c:"ماکسی",p:12850000,img:["mx1.jpg","mx2.jpg","mx3.jpg","mx4.jpg"]},
-{n:"ماکسی مشکی حریر آف‌شولدر چین‌دار",c:"ماکسی",p:9850000,img:["sheer1.jpg","sheer2.jpg","sheer3.jpg","sheer4.jpg"]},
-{n:"لباس کوتاه مشکی یقه‌اسکی با دامن حریر",c:"کوتاه",p:6850000,img:["no1.jpg","no2.jpg","no3.jpg","no4.jpg"]},
-{n:"کت مشکی دکمه طلایی",c:"کت",p:7850000,img:["cf1.jpg"]},
-{n:"لباس کوتاه مشکی یقه‌اسکی پشت‌باز با دامن کلوش",c:"کوتاه",p:6850000,img:["cf2.jpg","c3.jpg","cf4.jpg"]},
-{n:"لباس کوتاه مشکی هالتر پشت‌باز",c:"کوتاه",p:6850000,img:["xp1.jpg","xp2.jpg","xp3.jpg"]},
-
-/* ===== بدلیجات ===== */
-{j:1,n:"گردنبند مروارید کلاسیک",c:"گردنبند",p:1450000,img:["jw1.jpg"]},
-{j:1,n:"گردنبند آبشاری کریستالی",c:"گردنبند",p:2250000,img:["jw2.jpg"]},
-{j:1,n:"گوشواره آویز طلایی",c:"گوشواره",p:850000,img:["jw3.jpg"]},
-{j:1,n:"گوشواره نگین‌دار مجلسی",c:"گوشواره",p:1150000,img:["jw4.jpg"]},
-{j:1,n:"دستبند زنجیری طلایی",c:"دستبند",p:950000,img:["jw5.jpg"]},
-{j:1,n:"دستبند کریستال",c:"دستبند",p:1350000,img:["jw6.jpg"]},
-{j:1,n:"دستبند چرمی",c:"دستبند",p:650000,img:["jw9.jpg"]},
-{j:1,n:"دستبند کریستالی",c:"دستبند",p:1250000,img:["jw10.jpg"]},
-{j:1,n:"ست کامل مروارید",c:"ست",p:3850000,img:["jw8.jpg"]},
-{j:1,n:"دستبند نقره‌ای",c:"دستبند",p:1250000,img:["jw11.jpg"]},
-{j:1,n:"گوشواره هلالی طلایی نگین‌دار",c:"گوشواره",p:1650000,img:["jw12.jpg"]},
-{j:1,n:"گوشواره حلقه‌ای صورتی با نگین‌های رنگی",c:"گوشواره",p:950000,img:["jw13.jpg"]},
-{j:1,n:"گوشواره مروارید و برگ طلایی",c:"گوشواره",p:1350000,img:["jw14.jpg"]},
-{j:1,n:"گوشواره حلقه‌ای ضخیم طلایی",c:"گوشواره",p:850000,img:["jw15.jpg"]},
-{j:1,n:"گوشواره ستاره‌ای مروارید و نگین",c:"گوشواره",p:1250000,img:["jw16.jpg"]},
-{j:1,n:"گوشواره حلقه‌ای طلایی طرح موج",c:"گوشواره",p:1150000,img:["jw17.jpg"]},
-{j:1,n:"گوشواره حلقه‌ای نقره‌ای هندسی",c:"گوشواره",p:950000,img:["jw18.jpg"]},
-
-/* ===== محصولات جدید از تصاویر ===== */
 {j:1,n:"گوشواره حلقه‌ای طلایی هلالی نگین‌دار",c:"گوشواره",p:1650000,img:["jw19.jpg"]},
 {j:1,n:"گوشواره حلقه‌ای کوچک طلایی نگین‌دار",c:"گوشواره",p:950000,img:["jw20.jpg"]},
 {j:1,n:"گوشواره آویز طلایی نگین مستطیلی",c:"گوشواره",p:1450000,img:["jw21.jpg"]},
@@ -342,4 +287,4 @@ requestAnimationFrame(loop)})(0);
 show('all');showJ('all');draw();
 </script>
 </body>
-  </html>
+</html>
