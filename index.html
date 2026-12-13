@@ -40,8 +40,8 @@ h2{margin:0 5vw 6px;font-size:clamp(28px,4vw,40px);font-weight:600}
 .jw .ph img{aspect-ratio:1/1}
 .clk{cursor:pointer}
 .empty{color:var(--mute);padding:20px 0}
-.ths{display:flex;gap:6px;justify-content:center;margin:8px 0}
-.ths button{width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:none}
+.ths{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.ths button{width:60px;height:80px;padding:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:none}
 .ths img{width:100%;height:100%;object-fit:cover;display:block}
 .add{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:5px 24px;margin-top:6px}
 .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;margin:0 5vw;border-top:1px solid var(--line)}
@@ -49,7 +49,7 @@ h2{margin:0 5vw 6px;font-size:clamp(28px,4vw,40px);font-weight:600}
 .contact b{display:block;color:var(--gold);font-weight:600}
 .contact a{display:inline-block;margin-top:4px;border-bottom:1px solid var(--gold)}
 footer{padding:26px 5vw calc(34px + env(safe-area-inset-bottom,0px));text-align:center;color:var(--mute);font-size:14px}
-.layer{position:fixed;inset:0 auto 0 0;width:min(400px,100%);background:var(--card);border-right:1px solid var(--gold);padding:calc(20px + env(safe-area-inset-top,0px)) 22px 20px;transform:translateX(-102%);transition:transform .3s;z-index:20;display:flex;flex-direction:column;overflow-y:auto}
+.layer{position:fixed;inset:0 auto 0 0;width:min(460px,100%);background:var(--card);border-right:1px solid var(--gold);padding:calc(20px + env(safe-area-inset-top,0px)) 22px 20px;transform:translateX(-102%);transition:transform .3s;z-index:20;display:flex;flex-direction:column;overflow-y:auto}
 .layer.open{transform:none}
 .layer h2{margin:6px 0 10px;font-size:26px}
 .close{align-self:flex-start;border:0;background:none;color:var(--mute)}
@@ -72,6 +72,7 @@ footer{padding:26px 5vw calc(34px + env(safe-area-inset-bottom,0px));text-align:
 /* جزئیات محصول */
 #det>*{flex-shrink:0}
 #det .ph img{aspect-ratio:3/4}
+#det .ths button{width:72px;height:96px}
 #det h2{margin:10px 0 0;font-size:22px}
 .szt{font-size:14px;color:var(--mute);margin-top:4px}
 .sizes{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
@@ -79,9 +80,9 @@ footer{padding:26px 5vw calc(34px + env(safe-area-inset-bottom,0px));text-align:
 .sizes button:hover{border-color:var(--gold)}
 .sizes button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .mt{margin:26px 0 10px;font-size:18px;font-weight:600;border-top:1px solid var(--line);padding-top:18px}
-.more{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px}
-.mc{flex:0 0 120px;background:none;border:0;padding:0;text-align:center;font-size:13px;line-height:1.6}
-.mc img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px;display:block;background:#000;margin-bottom:4px}
+.more{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px}
+.mc{flex:0 0 190px;background:none;border:0;padding:0;text-align:center;font-size:15px;line-height:1.7}
+.mc img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block;background:#000;margin-bottom:4px}
 .mc span{display:block}
 .mc .pr{color:var(--gold)}
 </style>
@@ -206,7 +207,7 @@ var P=[
 {n:"لباس کوتاه سفید آستین پفی قالب‌دار",c:"کوتاه",p:5850000,img:["GG1.jpg"],sz:["38"]},
 {n:"لباس کوتاه قرمز یقه‌باز با دنباله",c:"کوتاه",p:9850000,img:["UO1.jpg","UO2.jpg","UO3.jpg"],sz:["36","38","40"]},
 {n:"لباس کوتاه مشکی آف‌شولدر چین‌دار",c:"کوتاه",p:5200000,img:["O1.jpg","O2.jpg","O3.jpg"],sz:["40"]},
-{n:"بلوز ساتن آبی آستین پفی",c:"بلوز",p:3800000,img:["W1.jpg","W2.jpg","W3.jpg"],sz:[]},
+{n:"بلوز ساتن آبی آستین پفی",c:"بلوز",p:3800000,img:["W1.jpg","W2.jpg","W3.jpg"],sz:["36","38","40","42"]},
 {n:"ماکسی خاکستری سگک صدفی",c:"ماکسی",p:12850000,img:["S1.jpg","S2.jpg","S3.jpg"],sz:["38","40"]},
 {n:"لباس کوتاه مشکی بافت کات‌اوت",c:"کوتاه",p:2850000,img:["H1.jpg","H2.jpg","H3.jpg"],sz:["Free Size"]},
 {n:"ماکسی مشکی آف‌شولدر",c:"ماکسی",p:5580000,img:["F1.jpg","F2.jpg","F3.jpg"],sz:["40"]},
