@@ -89,9 +89,11 @@ footer{padding:26px 5vw calc(34px + env(safe-area-inset-bottom,0px));text-align:
 .item{display:flex;flex-direction:column;align-items:stretch}
 .item h3{font-size:17px;line-height:1.6;min-height:3.2em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .item .price{margin:2px 0 12px}
-.item .add{margin-top:auto}
-.add,.go{display:block;width:100%;height:48px;padding:0;border:0;border-radius:12px;background:var(--gold);color:#000;font-weight:600;font-size:15px;margin-top:0}
-.item .add{margin-top:auto}
+.item .add{margin-top:auto;align-self:center}
+.add{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:5px 24px}
+.go{display:block;width:100%;padding:6px;border:0;border-radius:999px;background:var(--gold);color:#000;font-weight:600}
+#derr{font-weight:600;min-height:28px}
+.item .add{margin-top:auto;align-self:center}
 .go:disabled{opacity:.4;cursor:not-allowed}
 .ph img,#det .ph img{border-radius:12px}
 .ths{gap:8px;margin:10px 0}
@@ -287,7 +289,7 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&am
 function phItem(d,i){
 var th=d.img.length>1?'<div class="ths">'+d.img.map(function(x,k){return '<button data-p="'+i+'" data-ph="'+k+'" aria-label="عکس '+fa(k+1)+'"><img src="'+x+'" alt=""></button>'}).join('')+'</div>':(d.j?'':'<div class="ths" aria-hidden="true" style="visibility:hidden"><button tabindex="-1"></button></div>');
 var cl=d.j?'':' clk" data-d="'+i;
-var btn=d.j?'<button class="add" data-i="'+i+'">افزودن به سبد</button>':'<button class="add" data-d="'+i+'">'+((d.sz||[]).length?'انتخاب سایز':'ناموجود')+'</button>';
+var btn=d.j?'<button class="add" data-i="'+i+'">افزودن به سبد</button>':'<button class="add" data-d="'+i+'">'+((d.sz||[]).length?'افزودن به سبد':'ناموجود')+'</button>';
 return '<div class="item"><div class="ph'+cl+'"><img src="'+d.img[0]+'" alt="'+d.n+'" onerror="this.closest(\'.item\').remove()"></div>'+th+'<h3 class="'+(d.j?'':'clk" data-d="'+i)+'">'+d.n+'</h3><small>'+d.c+'</small><span class="price">'+fa(d.p)+' تومان</span>'+btn+'</div>'}
 function render(box,isJ,c){
 var h=P.map(function(d,i){return (!!d.j===isJ&&(c==='all'||d.c===c))?phItem(d,i):''}).join('');
@@ -311,7 +313,7 @@ try{var l=JSON.parse(localStorage.getItem('feeOrders')||'[]');if(l.length&&!$('t
 openL('track')};
 
 /* ===== صفحه جزئیات لباس: انتخاب سایز + محصولات دیگر ===== */
-function openD(i){
+function openD(i,w){
 cur=i;curS=null;var d=P[i];
 var th=d.img.length>1?'<div class="ths">'+d.img.map(function(x,k){return '<button data-dph="'+k+'" aria-label="عکس '+fa(k+1)+'"><img src="'+x+'" alt=""></button>'}).join('')+'</div>':'';
 var L=d.sz||[];
@@ -325,7 +327,8 @@ $('det').innerHTML='<button class="close" data-close>بستن</button>'+
 '<div class="szt">'+(L.length?'انتخاب سایز':'موجودی')+'</div><div class="sizes" id="szs">'+sz+'</div>'+
 '<div class="err" id="derr"></div><button class="go" id="dadd"'+(L.length?'':' disabled')+'>افزودن به سبد</button>'+
 (mc?'<div class="mt">محصولات دیگر</div><div class="more">'+mc+'</div>':'');
-openL('det');$('det').scrollTop=0}
+openL('det');$('det').scrollTop=0;
+if(w&&L.length){$('derr').textContent='لطفاً سایز را انتخاب کنید.';setTimeout(function(){$('szs').scrollIntoView({block:'center',behavior:'smooth'})},320)}}
 $('det').addEventListener('click',function(e){
 var t=e.target;
 if(t.closest('[data-close]')){closeAll();return}
@@ -341,7 +344,7 @@ cart.push({i:cur,s:curS});draw();openL('cart')}});
 
 function onWire(e){
 var t=e.target.closest('[data-ph]');if(t){t.closest('.item').querySelector('.ph img').src=P[+t.dataset.p].img[+t.dataset.ph];return}
-var dd=e.target.closest('[data-d]');if(dd){openD(+dd.dataset.d);return}
+var dd=e.target.closest('[data-d]');if(dd){openD(+dd.dataset.d,dd.classList.contains('add'));return}
 var b=e.target.closest('.add');if(!b)return;
 cart.push({i:+b.dataset.i,s:''});draw();openL('cart')}
 $('wire').addEventListener('click',onWire);
