@@ -16,14 +16,18 @@ a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 button{font:inherit;cursor:pointer;color:inherit}
 header{position:absolute;inset:0 0 auto 0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:calc(16px + env(safe-area-inset-top,0px)) 5vw 0;font-size:14px}
-nav{display:flex;gap:24px;color:var(--mute)}
-@media(max-width:700px){nav{display:none}}
 .btns{display:flex;gap:6px}
 .pill{background:none;border:1px solid var(--line);padding:2px 12px;border-radius:999px;font-size:13px}
 .pill:hover{border-color:var(--gold)}
+/* دکمه سه‌خط */
+.burger{background:none;border:0;padding:10px 4px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.burger span{display:block;width:26px;height:2px;background:var(--ink);border-radius:2px;transition:background .2s,width .2s}
+.burger span:nth-child(2){width:20px}
+.burger span:nth-child(3){width:14px}
+.burger:hover span{background:var(--gold);width:26px}
 .hero{position:relative;height:100svh;min-height:540px;display:grid;place-items:center;overflow:hidden;--x:50%;--y:45%}
-.hero img{grid-area:1/1;width:min(76vw,500px);margin-top:-6vh;user-select:none}
-.lit{-webkit-mask-image:radial-gradient(circle 20vmax at var(--x) var(--y),#000 0,rgba(0,0,0,.5) 50%,transparent 100%);mask-image:radial-gradient(circle 20vmax at var(--x) var(--y),#000 0,rgba(0,0,0,.5) 50%,transparent 100%)}
+.hero img{grid-area:1/1;width:min(58vw,360px);margin-top:-4vh;user-select:none}
+.lit{-webkit-mask-image:radial-gradient(circle 16vmax at var(--x) var(--y),#000 0,rgba(0,0,0,.5) 50%,transparent 100%);mask-image:radial-gradient(circle 16vmax at var(--x) var(--y),#000 0,rgba(0,0,0,.5) 50%,transparent 100%)}
 .base{opacity:.16}
 section{padding:64px 0 20px}
 h2{margin:0 5vw 6px;font-size:clamp(28px,4vw,40px);font-weight:600}
@@ -69,6 +73,15 @@ footer{padding:26px 5vw calc(34px + env(safe-area-inset-bottom,0px));text-align:
 .err{color:#e58a8a;font-size:14px;min-height:24px}
 .ok{color:var(--gold)}
 .big{font-size:22px;letter-spacing:2px;direction:ltr;text-align:center;color:var(--gold);border:1px dashed var(--gold);border-radius:10px;padding:8px;margin:10px 0}
+/* منوی دسته‌بندی (از سمت راست باز می‌شود) */
+.layer.menu{inset:0 0 0 auto;width:min(340px,86vw);border-right:0;border-left:1px solid var(--gold);transform:translateX(102%)}
+.layer.menu.open{transform:none}
+.menu h2{font-size:24px}
+.mg{margin:14px 0 4px;color:var(--gold);font-weight:600;font-size:15px;letter-spacing:.5px}
+.menu ul{list-style:none;margin:0 0 6px;padding:0}
+.menu li button{display:flex;width:100%;justify-content:space-between;align-items:center;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 2px;font-size:17px;text-align:right}
+.menu li button:hover{color:var(--gold)}
+.menu li button::after{content:"‹";color:var(--mute)}
 /* جزئیات محصول */
 #det>*{flex-shrink:0}
 #det .ph img{aspect-ratio:3/4}
@@ -114,7 +127,7 @@ footer{padding:26px 5vw calc(34px + env(safe-area-inset-bottom,0px));text-align:
 <main>
 <div class="hero" id="hero">
 <header>
-<nav><a href="#shop">لباس</a><a href="#jewelry">بدلیجات</a><a href="#contact">آدرس و تماس</a></nav>
+<button class="burger" id="bg" aria-label="منوی دسته‌بندی"><span></span><span></span><span></span></button>
 <div class="btns"><button class="pill" id="acc">ورود</button><button class="pill" id="trk">پیگیری سفارش</button><button class="pill" id="open">سبد <b id="n">۰</b></button></div>
 </header>
 <img class="base" src="logo.png" alt="" aria-hidden="true">
@@ -158,6 +171,30 @@ footer{padding:26px 5vw calc(34px + env(safe-area-inset-bottom,0px));text-align:
 </section>
 </main>
 <footer>Fée Boutique</footer>
+
+<aside class="layer menu" id="menu" aria-label="دسته‌بندی">
+<button class="close" data-close>بستن</button>
+<h2>دسته‌بندی</h2>
+<div class="mg">لباس</div>
+<ul>
+<li><button data-sec="shop" data-c="all">همه لباس‌ها</button></li>
+<li><button data-sec="shop" data-c="کوتاه">کوتاه</button></li>
+<li><button data-sec="shop" data-c="ماکسی">ماکسی</button></li>
+<li><button data-sec="shop" data-c="تاپ">تاپ</button></li>
+<li><button data-sec="shop" data-c="بلوز">بلوز</button></li>
+<li><button data-sec="shop" data-c="کت">کت</button></li>
+</ul>
+<div class="mg">بدلیجات</div>
+<ul>
+<li><button data-sec="jewelry" data-c="all">همه بدلیجات</button></li>
+<li><button data-sec="jewelry" data-c="گوشواره">گوشواره</button></li>
+<li><button data-sec="jewelry" data-c="دستبند">دستبند</button></li>
+</ul>
+<div class="mg">بیشتر</div>
+<ul>
+<li><button data-sec="contact">آدرس و تماس</button></li>
+</ul>
+</aside>
 
 <aside class="layer" id="cart" aria-label="سبد خرید">
 <button class="close" data-close>بستن</button>
@@ -303,14 +340,26 @@ $('list').innerHTML=cart.length?cart.map(function(x,k){return '<li><span>'+P[x.i
 $('total').textContent=fa(total())+' تومان';$('cmsg').textContent='';
 }
 function layer(id,on){$(id).classList.toggle('open',on)}
-function closeAll(){['cart','pay','track','user','det'].forEach(function(i){layer(i,false)})}
+function closeAll(){['menu','cart','pay','track','user','det'].forEach(function(i){layer(i,false)})}
 function openL(id){closeAll();layer(id,true)}
 [].forEach.call(document.querySelectorAll('[data-close]'),function(b){b.onclick=closeAll});
+$('bg').onclick=function(){openL('menu')};
 $('open').onclick=function(){openL('cart')};
 $('acc').onclick=function(){openL('user')};
 $('trk').onclick=function(){
 try{var l=JSON.parse(localStorage.getItem('feeOrders')||'[]');if(l.length&&!$('t-c').value)$('t-c').value=l[l.length-1]}catch(e){}
 openL('track')};
+
+/* ===== منوی دسته‌بندی ===== */
+$('menu').addEventListener('click',function(e){
+var b=e.target.closest('[data-sec]');if(!b)return;
+var sec=b.dataset.sec,c=b.dataset.c;
+if(c){
+var fb=$(sec==='shop'?'filters':'jfilters');
+[].forEach.call(fb.children,function(x){x.setAttribute('aria-pressed',x.dataset.c===c)});
+(sec==='shop'?show:showJ)(c)}
+closeAll();
+setTimeout(function(){$(sec).scrollIntoView({behavior:'smooth'})},60)});
 
 /* ===== صفحه جزئیات لباس: انتخاب سایز + محصولات دیگر ===== */
 function openD(i,w){
