@@ -15,28 +15,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 button{font:inherit;cursor:pointer;color:inherit}
-
-/* ===== نوار بالای سایت (سه خط) ===== */
-.topbar{position:relative;z-index:7;background:linear-gradient(180deg,#0e0b0a,#080606);border-bottom:1px solid var(--line);padding:calc(6px + env(safe-area-inset-top,0px)) 5vw 6px;font-size:12.5px;line-height:1.7;text-align:center}
-.tb-line{padding:1px 0;white-space:nowrap;overflow-x:auto;text-overflow:ellipsis;scrollbar-width:none;-ms-overflow-style:none}
-.tb-line::-webkit-scrollbar{display:none}
-.tb-line:nth-child(1){color:var(--gold);font-weight:600;letter-spacing:.2px}
-.tb-line:nth-child(2){color:var(--ink);font-weight:600;font-size:13px}
-.tb-line:nth-child(2) a{color:var(--gold);padding:0 5px;display:inline-block;transition:color .15s}
-.tb-line:nth-child(2) a:hover{color:var(--ink)}
-.tb-line:nth-child(2) .sep{color:var(--line);padding:0 1px}
-.tb-line:nth-child(3){color:var(--mute)}
-.tb-line:nth-child(3) a{color:var(--mute);border-bottom:1px dotted var(--line)}
-@media(max-width:600px){.topbar{font-size:11.5px;padding:calc(4px + env(safe-area-inset-top,0px)) 3vw 4px}.tb-line:nth-child(2){font-size:12px}}
-
-header{position:absolute;inset:0 0 auto 0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:16px 5vw 0;font-size:14px}
+header{position:absolute;inset:0 0 auto 0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:calc(16px + env(safe-area-inset-top,0px)) 5vw 0;font-size:14px}
 nav{display:flex;gap:24px;color:var(--mute)}
 @media(max-width:700px){nav{display:none}}
 .btns{display:flex;gap:6px}
 .pill{background:none;border:1px solid var(--line);padding:2px 12px;border-radius:999px;font-size:13px}
 .pill:hover{border-color:var(--gold)}
 .hero{position:relative;height:100svh;min-height:540px;display:grid;place-items:center;overflow:hidden;--x:50%;--y:45%}
-.hero img{grid-area:1/1;width:min(60vw,380px);margin-top:-6vh;user-select:none}
+.hero img{grid-area:1/1;width:min(76vw,500px);margin-top:-6vh;user-select:none}
 .lit{-webkit-mask-image:radial-gradient(circle 20vmax at var(--x) var(--y),#000 0,rgba(0,0,0,.5) 50%,transparent 100%);mask-image:radial-gradient(circle 20vmax at var(--x) var(--y),#000 0,rgba(0,0,0,.5) 50%,transparent 100%)}
 .base{opacity:.16}
 section{padding:64px 0 20px}
@@ -124,21 +110,6 @@ footer{padding:26px 5vw calc(34px + env(safe-area-inset-bottom,0px));text-align:
 </style>
 </head>
 <body>
-
-<!-- نوار بالای سایت: سه خط -->
-<div class="topbar" role="region" aria-label="اطلاعات و دسته‌بندی">
-  <div class="tb-line">✨ ارسال رایگان برای سفارش‌های بالای ۵ میلیون تومان ✨</div>
-  <div class="tb-line">
-    <a href="#shop">لباس مجلسی</a><span class="sep">·</span>
-    <a href="#shop">ماکسی</a><span class="sep">·</span>
-    <a href="#shop">کوتاه</a><span class="sep">·</span>
-    <a href="#shop">تاپ</a><span class="sep">·</span>
-    <a href="#shop">بلوز</a><span class="sep">·</span>
-    <a href="#shop">کت</a><span class="sep">·</span>
-    <a href="#jewelry">بدلیجات</a>
-  </div>
-  <div class="tb-line">📞 <a href="tel:+989382758525" dir="ltr">۰۹۳۸ ۲۷۵ ۸۵۲۵</a> &nbsp;·&nbsp; 📍 تبریز، رشدیه، پلاک ۶۱</div>
-</div>
 
 <main>
 <div class="hero" id="hero">
