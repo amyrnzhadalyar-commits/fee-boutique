@@ -38,6 +38,7 @@ h2{margin:0 5vw 6px;font-size:clamp(28px,4vw,40px);font-weight:600}
 .price{display:block;color:var(--gold);font-weight:600;margin:2px 0 8px}
 .ph img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;display:block;background:var(--card)}
 .jw .ph img{aspect-ratio:1/1}
+.clk{cursor:pointer}
 .empty{color:var(--mute);padding:20px 0}
 .ths{display:flex;gap:6px;justify-content:center;margin:8px 0}
 .ths button{width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:none}
@@ -68,6 +69,21 @@ footer{padding:26px 5vw calc(34px + env(safe-area-inset-bottom,0px));text-align:
 .err{color:#e58a8a;font-size:14px;min-height:24px}
 .ok{color:var(--gold)}
 .big{font-size:22px;letter-spacing:2px;direction:ltr;text-align:center;color:var(--gold);border:1px dashed var(--gold);border-radius:10px;padding:8px;margin:10px 0}
+/* جزئیات محصول */
+#det>*{flex-shrink:0}
+#det .ph img{aspect-ratio:3/4}
+#det h2{margin:10px 0 0;font-size:22px}
+.szt{font-size:14px;color:var(--mute);margin-top:4px}
+.sizes{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.sizes button{min-width:52px;height:42px;border:1px solid var(--line);background:none;border-radius:10px;direction:ltr}
+.sizes button:hover{border-color:var(--gold)}
+.sizes button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mt{margin:26px 0 10px;font-size:18px;font-weight:600;border-top:1px solid var(--line);padding-top:18px}
+.more{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px}
+.mc{flex:0 0 120px;background:none;border:0;padding:0;text-align:center;font-size:13px;line-height:1.6}
+.mc img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px;display:block;background:#000;margin-bottom:4px}
+.mc span{display:block}
+.mc .pr{color:var(--gold)}
 </style>
 </head>
 <body>
@@ -128,6 +144,8 @@ footer{padding:26px 5vw calc(34px + env(safe-area-inset-bottom,0px));text-align:
 <div class="err" id="cmsg"></div>
 <button class="go" id="next">ادامه و پرداخت</button>
 </aside>
+
+<aside class="layer" id="det" aria-label="جزئیات محصول"></aside>
 
 <aside class="layer" id="pay" aria-label="پرداخت">
 <button class="close" data-close>بستن</button>
@@ -239,27 +257,31 @@ var P=[
 {j:1,n:"گوشواره حلقه‌ای بیضی نقره‌ای نگین‌دار",c:"گوشواره",p:1450000,img:["jw28.jpg"]}
 ];
 var ST={new:"در انتظار بررسی رسید",confirmed:"پرداخت تایید شد، در حال آماده‌سازی",shipped:"ارسال شد",rejected:"رسید نامعتبر است، با ما تماس بگیرید"};
-var cart=[],user=null,mode=1,$=function(i){return document.getElementById(i)};
+var SIZES=["S","M","L","XL"];
+/* هر آیتم سبد: {i: شماره محصول, s: سایز (برای بدلیجات خالی)} */
+var cart=[],user=null,mode=1,cur=null,curS=null,$=function(i){return document.getElementById(i)};
 var db=null;
 try{if(window.FEE&&window.firebase&&FEE.firebase.apiKey.indexOf('PASTE')<0){firebase.initializeApp(FEE.firebase);db=firebase.firestore()}}catch(e){}
 function fa(x){return Number(x).toLocaleString('fa-IR')}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function phItem(d,i){
 var th=d.img.length>1?'<div class="ths">'+d.img.map(function(x,k){return '<button data-p="'+i+'" data-ph="'+k+'" aria-label="عکس '+fa(k+1)+'"><img src="'+x+'" alt=""></button>'}).join('')+'</div>':'';
-return '<div class="item"><div class="ph"><img src="'+d.img[0]+'" alt="'+d.n+'" onerror="this.closest(\'.item\').remove()"></div>'+th+'<h3>'+d.n+'</h3><small>'+d.c+'</small><span class="price">'+fa(d.p)+' تومان</span><button class="add" data-i="'+i+'">افزودن به سبد</button></div>'}
+var cl=d.j?'':' clk" data-d="'+i;
+var btn=d.j?'<button class="add" data-i="'+i+'">افزودن به سبد</button>':'<button class="add" data-d="'+i+'">انتخاب سایز</button>';
+return '<div class="item"><div class="ph'+cl+'"><img src="'+d.img[0]+'" alt="'+d.n+'" onerror="this.closest(\'.item\').remove()"></div>'+th+'<h3 class="'+(d.j?'':'clk" data-d="'+i)+'">'+d.n+'</h3><small>'+d.c+'</small><span class="price">'+fa(d.p)+' تومان</span>'+btn+'</div>'}
 function render(box,isJ,c){
 var h=P.map(function(d,i){return (!!d.j===isJ&&(c==='all'||d.c===c))?phItem(d,i):''}).join('');
 $(box).innerHTML=h||'<div class="empty">به‌زودی...</div>'}
 function show(c){render('wire',false,c)}
 function showJ(c){render('jwire',true,c)}
-function total(){var t=0;cart.forEach(function(i){t+=P[i].p});return t}
+function total(){var t=0;cart.forEach(function(x){t+=P[x.i].p});return t}
 function draw(){
 $('n').textContent=fa(cart.length);
-$('list').innerHTML=cart.length?cart.map(function(i,k){return '<li><span>'+P[i].n+' · '+fa(P[i].p)+'</span><button data-k="'+k+'">حذف</button></li>'}).join(''):'<li>سبد خرید خالی است. از محصولات یک مورد انتخاب کنید.</li>';
+$('list').innerHTML=cart.length?cart.map(function(x,k){return '<li><span>'+P[x.i].n+(x.s?' · سایز '+x.s:'')+' · '+fa(P[x.i].p)+'</span><button data-k="'+k+'">حذف</button></li>'}).join(''):'<li>سبد خرید خالی است. از محصولات یک مورد انتخاب کنید.</li>';
 $('total').textContent=fa(total())+' تومان';$('cmsg').textContent='';
 }
 function layer(id,on){$(id).classList.toggle('open',on)}
-function closeAll(){['cart','pay','track','user'].forEach(function(i){layer(i,false)})}
+function closeAll(){['cart','pay','track','user','det'].forEach(function(i){layer(i,false)})}
 function openL(id){closeAll();layer(id,true)}
 [].forEach.call(document.querySelectorAll('[data-close]'),function(b){b.onclick=closeAll});
 $('open').onclick=function(){openL('cart')};
@@ -267,7 +289,40 @@ $('acc').onclick=function(){openL('user')};
 $('trk').onclick=function(){
 try{var l=JSON.parse(localStorage.getItem('feeOrders')||'[]');if(l.length&&!$('t-c').value)$('t-c').value=l[l.length-1]}catch(e){}
 openL('track')};
-function onWire(e){var t=e.target.closest('[data-ph]');if(t){t.closest('.item').querySelector('.ph img').src=P[+t.dataset.p].img[+t.dataset.ph];return}var b=e.target.closest('.add');if(!b)return;cart.push(+b.dataset.i);draw();openL('cart')}
+
+/* ===== صفحه جزئیات لباس: انتخاب سایز + محصولات دیگر ===== */
+function openD(i){
+cur=i;curS=null;var d=P[i];
+var th=d.img.length>1?'<div class="ths">'+d.img.map(function(x,k){return '<button data-dph="'+k+'" aria-label="عکس '+fa(k+1)+'"><img src="'+x+'" alt=""></button>'}).join('')+'</div>':'';
+var sz=SIZES.map(function(s){return '<button data-s="'+s+'" aria-pressed="false">'+s+'</button>'}).join('');
+var more=[];P.forEach(function(x,k){if(!x.j&&k!==i)more.push(k)});
+more.sort(function(a,b){return (P[b].c===d.c)-(P[a].c===d.c)});
+var mc=more.slice(0,10).map(function(k){var x=P[k];return '<button class="mc" data-m="'+k+'"><img src="'+x.img[0]+'" alt="" onerror="this.closest(\'.mc\').remove()"><span>'+x.n+'</span><span class="pr">'+fa(x.p)+' تومان</span></button>'}).join('');
+$('det').innerHTML='<button class="close" data-close>بستن</button>'+
+'<div class="ph"><img id="dimg" src="'+d.img[0]+'" alt="'+d.n+'"></div>'+th+
+'<h2>'+d.n+'</h2><span class="price">'+fa(d.p)+' تومان</span>'+
+'<div class="szt">انتخاب سایز</div><div class="sizes" id="szs">'+sz+'</div>'+
+'<div class="err" id="derr"></div><button class="go" id="dadd">افزودن به سبد</button>'+
+(mc?'<div class="mt">محصولات دیگر</div><div class="more">'+mc+'</div>':'');
+openL('det');$('det').scrollTop=0}
+$('det').addEventListener('click',function(e){
+var t=e.target;
+if(t.closest('[data-close]')){closeAll();return}
+var s=t.closest('[data-s]');
+if(s){curS=s.dataset.s;[].forEach.call($('szs').children,function(x){x.setAttribute('aria-pressed',x===s)});$('derr').textContent='';return}
+var h=t.closest('[data-dph]');
+if(h){$('dimg').src=P[cur].img[+h.dataset.dph];return}
+var m=t.closest('[data-m]');
+if(m){openD(+m.dataset.m);return}
+if(t.closest('#dadd')){
+if(!curS){$('derr').textContent='لطفاً سایز را انتخاب کنید.';return}
+cart.push({i:cur,s:curS});draw();openL('cart')}});
+
+function onWire(e){
+var t=e.target.closest('[data-ph]');if(t){t.closest('.item').querySelector('.ph img').src=P[+t.dataset.p].img[+t.dataset.ph];return}
+var dd=e.target.closest('[data-d]');if(dd){openD(+dd.dataset.d);return}
+var b=e.target.closest('.add');if(!b)return;
+cart.push({i:+b.dataset.i,s:''});draw();openL('cart')}
 $('wire').addEventListener('click',onWire);
 $('jwire').addEventListener('click',onWire);
 $('list').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cart.splice(+b.dataset.k,1);draw()});
@@ -298,7 +353,7 @@ if(!db){e.textContent='اتصال به سرور برقرار نیست. بعدا�
 b.disabled=true;e.textContent='در حال ثبت سفارش...';
 try{
 var img=await shrink(f);if(img.length>850000)img=await shrink(f,.4,800);
-var items=cart.map(function(i){return {n:P[i].n,p:P[i].p}}),id=code();
+var items=cart.map(function(x){return {n:P[x.i].n,p:P[x.i].p,s:x.s||''}}),id=code();
 await db.collection('orders').doc(id).set({name:n,phone:p,address:a,items:items,total:total(),status:'new',tracking:'',receipt:img,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
 try{var l=JSON.parse(localStorage.getItem('feeOrders')||'[]');l.push(id);localStorage.setItem('feeOrders',JSON.stringify(l))}catch(x){}
 cart=[];draw();$('ocode').textContent=id;$('pf').hidden=true;$('pdone').hidden=false;e.textContent='';
@@ -314,7 +369,7 @@ try{var d=await db.collection('orders').doc(c).get();
 if(!d.exists){r.textContent='سفارشی با این کد پیدا نشد.';return}
 var o=d.data();
 r.innerHTML='<div class="box"><b>'+esc(ST[o.status]||o.status)+'</b></div>'+
-o.items.map(function(x){return '<div>• '+esc(x.n)+'</div>'}).join('')+
+o.items.map(function(x){return '<div>• '+esc(x.n)+(x.s?' (سایز '+esc(x.s)+')':'')+'</div>'}).join('')+
 '<div style="margin-top:8px">جمع: '+fa(o.total)+' تومان</div>'+
 (o.tracking?'<div class="box" style="margin-top:12px">کد رهگیری پستی:<br><b dir="ltr">'+esc(o.tracking)+'</b></div>':'');
 }catch(x){r.textContent='دریافت وضعیت ممکن نشد. دوباره تلاش کنید.'}};
