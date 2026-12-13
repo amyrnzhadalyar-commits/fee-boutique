@@ -98,13 +98,11 @@ footer{padding:26px 5vw calc(34px + env(safe-area-inset-bottom,0px));text-align:
 
 <section id="jewelry">
 <h2>انواع مدل بدلیجات</h2>
-<p class="sub">گوشواره، دستبند و ست مجلسی</p>
+<p class="sub">گوشواره و دستبند مجلسی</p>
 <div class="filters" id="jfilters">
 <button aria-pressed="true" data-c="all">همه</button>
 <button aria-pressed="false" data-c="گوشواره">گوشواره</button>
 <button aria-pressed="false" data-c="دستبند">دستبند</button>
-<button aria-pressed="false" data-c="گردنبند">گردنبند</button>
-<button aria-pressed="false" data-c="ست">ست</button>
 </div>
 <div class="wire jw" id="jwire"></div>
 </section>
@@ -212,16 +210,13 @@ var P=[
 {n:"لباس کوتاه مشکی یقه‌اسکی پشت‌باز با دامن کلوش",c:"کوتاه",p:6850000,img:["cf2.jpg","c3.jpg","cf4.jpg"]},
 {n:"لباس کوتاه مشکی هالتر پشت‌باز",c:"کوتاه",p:6850000,img:["xp1.jpg","xp2.jpg","xp3.jpg"]},
 
-/* ===== بدلیجات (بدون انگشتر) ===== */
-{j:1,n:"گردنبند مروارید کلاسیک",c:"گردنبند",p:1450000,img:["jw1.jpg"]},
-{j:1,n:"گردنبند آبشاری کریستالی",c:"گردنبند",p:2250000,img:["jw2.jpg"]},
+/* ===== بدلیجات (فقط گوشواره و دستبند) ===== */
 {j:1,n:"گوشواره آویز طلایی",c:"گوشواره",p:850000,img:["jw3.jpg"]},
 {j:1,n:"گوشواره نگین‌دار مجلسی",c:"گوشواره",p:1150000,img:["jw4.jpg"]},
 {j:1,n:"دستبند زنجیری طلایی",c:"دستبند",p:950000,img:["jw5.jpg"]},
 {j:1,n:"دستبند کریستال",c:"دستبند",p:1350000,img:["jw6.jpg"]},
 {j:1,n:"دستبند چرمی",c:"دستبند",p:650000,img:["jw9.jpg"]},
 {j:1,n:"دستبند کریستالی",c:"دستبند",p:1250000,img:["jw10.jpg"]},
-{j:1,n:"ست کامل مروارید",c:"ست",p:3850000,img:["jw8.jpg"]},
 {j:1,n:"دستبند نقره‌ای",c:"دستبند",p:1250000,img:["jw11.jpg"]},
 {j:1,n:"گوشواره هلالی طلایی نگین‌دار",c:"گوشواره",p:1650000,img:["jw12.jpg"]},
 {j:1,n:"گوشواره حلقه‌ای صورتی با نگین‌های رنگی",c:"گوشواره",p:950000,img:["jw13.jpg"]},
@@ -251,7 +246,7 @@ function fa(x){return Number(x).toLocaleString('fa-IR')}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function phItem(d,i){
 var th=d.img.length>1?'<div class="ths">'+d.img.map(function(x,k){return '<button data-p="'+i+'" data-ph="'+k+'" aria-label="عکس '+fa(k+1)+'"><img src="'+x+'" alt=""></button>'}).join('')+'</div>':'';
-return '<div class="item"><div class="ph"><img src="'+d.img[0]+'" alt="'+d.n+'"></div>'+th+'<h3>'+d.n+'</h3><small>'+d.c+'</small><span class="price">'+fa(d.p)+' تومان</span><button class="add" data-i="'+i+'">افزودن به سبد</button></div>'}
+return '<div class="item"><div class="ph"><img src="'+d.img[0]+'" alt="'+d.n+'" onerror="this.closest(\'.item\').remove()"></div>'+th+'<h3>'+d.n+'</h3><small>'+d.c+'</small><span class="price">'+fa(d.p)+' تومان</span><button class="add" data-i="'+i+'">افزودن به سبد</button></div>'}
 function render(box,isJ,c){
 var h=P.map(function(d,i){return (!!d.j===isJ&&(c==='all'||d.c===c))?phItem(d,i):''}).join('');
 $(box).innerHTML=h||'<div class="empty">به‌زودی...</div>'}
