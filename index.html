@@ -461,7 +461,7 @@ var h=$('hero'),last=0,still=window.matchMedia('(prefers-reduced-motion:reduce)'
 function mv(x,y){var r=h.getBoundingClientRect();h.style.setProperty('--x',(x-r.left)+'px');h.style.setProperty('--y',(y-r.top)+'px');last=Date.now()}
 h.addEventListener('pointermove',function(e){mv(e.clientX,e.clientY)});
 h.addEventListener('pointerdown',function(e){mv(e.clientX,e.clientY)});
-if(!still)(function loop(t){if(Date.now()-last>2500){var r=h.getBoundingClientRect();
+if(!still)(function loop(t){if(Date.now()-last>8000){var r=h.getBoundingClientRect();
 h.style.setProperty('--x',(r.width*(.5+.3*Math.sin(t/1700)))+'px');h.style.setProperty('--y',(r.height*(.42+.1*Math.cos(t/1300)))+'px')}
 requestAnimationFrame(loop)})(0);
 show('all');showJ('all');draw();
